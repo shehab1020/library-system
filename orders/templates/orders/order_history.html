@@ -1,0 +1,13 @@
+{% extends 'main_menu.html' %}
+
+{% block content %}
+<br>
+{% for order in orders %}
+
+
+<h3>{{forloop.counter}} - {{order}}</h3>
+<hr>
+
+{% endfor %}
+{% endblock content %}
+<br>

@@ -1,0 +1,39 @@
+{% extends 'main_menu.html' %}
+{% load static %}
+
+
+{% block content%}
+<section class="food_section layout_padding">
+    <div class="container">
+            {% for item in food_item %}
+            {% if item.id == item_id %}
+                <div class="col-sm-6 col-lg-8 all pizza mx-auto" >
+                    <div class="box">
+                    <div>
+                        <div class="img-box">
+                        <img src="{% static 'images/f1.png' %}" alt="">
+                        </div>
+                        <div class="detail-box" style="height: 300px;">
+                        <h5>{{item.name}}</h5>
+                        <p>{{item.description}}</p>
+                        <div class="options" style="width: 100%; height: 100%;">
+                            <p style="display: block; height: 50px; width: 70px;" class="mx-auto">{{item.price}} EGP</p>
+                            <br>
+                            <br>
+                            <br>
+                            <form method="POST" style="width: 100%;">
+                                {% csrf_token %}
+                                <br><br><br><br>
+                                <input type="number" name="quantity" id="quantity" style="width: 60px; display: block;" min="1" max="15" required value="1">
+                                <input type="submit" value="Place Order" style="width: 80%; background-color: green; display: block;">
+                            </form>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            {% endif %}
+            {% endfor %}
+    </div>
+</section>
+{% endblock content%}

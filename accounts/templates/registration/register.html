@@ -1,0 +1,90 @@
+{% extends 'main_menu.html' %}
+
+{% block content %}
+
+
+
+{% comment %} تم استخدام AI لعمل اكود CSS {% endcomment %}
+
+<style>
+  .form-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+  }
+
+  .styled-form {
+    background-color: #fff;
+    padding: 30px 35px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .styled-form h2 {
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .styled-form label {
+    font-weight: bold;
+  }
+
+  .styled-form input[type="text"],
+  .styled-form input[type="password"],
+  .styled-form input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+
+  .styled-form button,
+  .styled-form .secondary-btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .styled-form button {
+    background-color: #ffbe33;
+    color: white;
+    border: none;
+  }
+
+  .styled-form button:hover {
+    background-color: #e6a300;
+  }
+
+  .styled-form .secondary-btn {
+    background-color: #ccc;
+    color: #333;
+  }
+
+  .styled-form .secondary-btn:hover {
+    background-color: #bbb;
+  }
+</style>
+
+<section class="food_section layout_padding">
+  <div class="container form-wrapper">
+    <form class="styled-form" method="post">
+      {% csrf_token %}
+      <h2>Register</h2>
+      {{ form.as_p }}
+      <button type="submit">Register</button>
+      <a href="{% url 'login' %}" class="secondary-btn">Already have an account? Login</a>
+    </form>
+  </div>
+</section>
+{% endblock content %}
